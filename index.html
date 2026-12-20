@@ -3,111 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samah Abuayied | AI, Data Science & Education</title>
+  <title>Samah Abuayied | AI, Deep Learning &amp; Academic Portfolio</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f4f7fb;
       --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --accent-soft: #e6f4f1;
+      --border: #dce4ee;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
     body.dark {
       --bg: #0b1120;
       --surface: #111827;
+      --surface-2: #172033;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #2dd4bf;
       --accent-soft: rgba(45, 212, 191, 0.14);
-      --border: #1e293b;
+      --border: #243047;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(12px);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1040px; margin: 0 auto; padding: 14px 20px;
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      max-width: 1020px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.95rem; }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
     .btn {
-      display: inline-block; padding: 9px 16px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    body.dark .btn.primary { color: #06201d; }
-    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
-    .hero {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 32px; margin-bottom: 32px;
+    body.dark .btn.primary { color: #05201d; }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
     }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 8px; }
-    .hero p.role { color: var(--muted); font-size: 1.08rem; margin-bottom: 18px; }
-    .actions, .chips, .links-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .actions { margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(1.85rem, 3.5vw, 2.35rem); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .hero .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 14px; }
+    .hero .bio { color: var(--text); max-width: 78ch; margin-bottom: 18px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       background: var(--accent-soft); color: var(--accent);
-      padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
     }
-    section { margin-top: 38px; }
-    section h2 {
-      font-size: 1.45rem; margin-bottom: 16px;
-      padding-bottom: 8px; border-bottom: 2px solid var(--border);
+
+    h2 {
+      font-size: 1.2rem; font-weight: 700;
+      padding-bottom: 10px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px; margin-bottom: 14px;
+    .entry { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .entry:last-child { border-bottom: none; padding-bottom: 0; }
+    .entry-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-bottom: 4px;
     }
-    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .meta { color: var(--muted); font-size: 0.9rem; }
-    ul { padding-left: 20px; margin-top: 6px; }
-    li { margin-bottom: 5px; }
-    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .entry-title { font-weight: 700; font-size: 1rem; }
+    .entry-org { color: var(--accent); font-weight: 600; font-size: 0.93rem; }
+    .entry-date { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+    ul.bullets { padding-left: 20px; margin-top: 6px; }
+    ul.bullets li { margin-bottom: 5px; color: var(--text); font-size: 0.95rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    body.dark .filter-btn.active { color: #06201d; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .cert-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    body.dark .filter-btn.active { color: #05201d; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .subcard {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .subcard h3 { font-size: 1rem; margin-bottom: 6px; }
+    .subcard p { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .cert-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .cert-meta { font-size: 0.84rem; color: var(--muted); }
+
     footer {
-      text-align: center; color: var(--muted); font-size: 0.9rem;
-      border-top: 1px solid var(--border); padding: 24px 20px;
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+      padding: 24px 20px 40px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <strong>Samah Abuayied</strong>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
+      <div class="brand">Samah Abuayied</div>
+      <nav class="nav-links">
         <a href="#education">Education</a>
+        <a href="#review">Peer Review</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
         <a href="#projects">Projects &amp; Datasets</a>
         <a href="#certifications">Certifications</a>
-      </div>
-      <button class="btn" id="themeToggle" type="button">Dark / Light</button>
+      </nav>
+      <button class="btn" id="themeToggle" type="button">Theme</button>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="about">
+    <section class="card hero">
       <h1>Samah Abuayied</h1>
-      <p class="role">MSc in Computer Science &bull; AI, Machine Learning &amp; Deep Learning Researcher &amp; Trainer</p>
-      <div class="actions">
-        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (CV)</a>
+      <p class="subtitle">Computer Science Researcher &amp; Educator | Deep Learning, AI &amp; Data Science</p>
+      <p class="bio">
+        Computer Science researcher and MSc graduate focusing on deep learning techniques, convolutional neural networks,
+        and applied data science. Experienced in academic teaching, technical training, and peer review for open and
+        applied AI research.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a class="btn" href="https://github.com/samahcs" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://orcid.org/YOUR-ORCID-ID" target="_blank" rel="noopener">ORCID</a>
         <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
@@ -121,39 +160,95 @@
       </div>
     </section>
 
-    <section id="experience">
-      <h2>Work Experience</h2>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Certified Trainer</strong>
-          <span class="meta">Saudi Arabia &bull; 2018 – Present</span>
+    <section class="card" id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Master of Science in Computer Science</div>
+            <div class="entry-org">Umm Al-Qura University (UQU), Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2019 – 2021</div>
         </div>
-        <ul>
+        <ul class="bullets">
+          <li><strong>Thesis Focus:</strong> Data Science and Machine Learning — <em>"Employing deep convolutional Neural network in human protein subcellular localization"</em>, evaluating Inception-ResNet-V2, ResNet-50, and Xception using Keras on the Human Protein Atlas dataset (78% accuracy with Inception-ResNet-V2).</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Diploma in Software Quality Assurance</div>
+            <div class="entry-org">Effat University, Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2011 – 2012</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Bachelor of Science in Computer Science</div>
+            <div class="entry-org">King Abdulaziz University, Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2005 – 2010</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="review">
+      <h2>Academic &amp; Peer Review Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Peer Reviewer</div>
+            <div class="entry-org">SN Computer Science (Springer Nature)</div>
+          </div>
+          <div class="entry-date">Oct 2026 – Present</div>
+        </div>
+        <ul class="bullets">
+          <li>Reviewing submitted manuscripts in artificial intelligence, computer vision, and deep learning, providing structured, constructive evaluations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="experience">
+      <h2>Work Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Certified Trainer</div>
+            <div class="entry-org">Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2018 – Present</div>
+        </div>
+        <ul class="bullets">
           <li>Designed and developed structured training materials, slides, and practical exercises in Data Science, Machine Learning, and Data Analytics.</li>
           <li>Delivered workshops and technical training courses combining core concepts with hands-on applications and real-world datasets.</li>
           <li>Assessed learner progress and provided technical guidance to support practical skill application.</li>
         </ul>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Data Science Researcher – Umm Al-Qura University</strong>
-          <span class="meta">Saudi Arabia &bull; 2020 – 2021</span>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Data Science Researcher</div>
+            <div class="entry-org">Umm Al-Qura University, Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2020 – 2021</div>
         </div>
-        <ul>
+        <ul class="bullets">
           <li>Collected, preprocessed, and analyzed datasets using statistical methods and Machine Learning algorithms.</li>
           <li>Built, trained, and evaluated predictive and classification models, comparing model performance across experimental setups.</li>
           <li>Drafted research manuscripts and contributed to peer-reviewed publications in computer science and applied analytics.</li>
         </ul>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Teaching Assistant and Student Advisor – Taibah University</strong>
-          <span class="meta">Saudi Arabia &bull; 2012 – 2016</span>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Teaching Assistant and Student Advisor</div>
+            <div class="entry-org">Taibah University, Saudi Arabia</div>
+          </div>
+          <div class="entry-date">2012 – 2016</div>
         </div>
-        <ul>
+        <ul class="bullets">
           <li>Taught undergraduate Computer Science courses, delivering lectures and practical lab sessions.</li>
           <li>Prepared course materials, assignments, and exams aligned with course learning outcomes.</li>
           <li>Supported students academically and guided them through coursework and practical exercises.</li>
@@ -161,100 +256,88 @@
       </div>
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Master of Science in Computer Science</strong>
-          <span class="meta">Umm Al-Qura University, Saudi Arabia &bull; 2019 – 2021</span>
-        </div>
-        <p class="meta">Thesis Focus: Data Science and Machine Learning</p>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Diploma in Software Quality Assurance</strong>
-          <span class="meta">Effat University, Saudi Arabia &bull; 2011 – 2012</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <strong>Bachelor of Science in Computer Science</strong>
-          <span class="meta">King Abdulaziz University, Saudi Arabia &bull; 2005 – 2010</span>
-        </div>
+    <section class="card" id="publications">
+      <h2>Publications &amp; Research</h2>
+      <div class="entry">
+        <div class="entry-title">Conference Paper (Published in Springer)</div>
+        <p class="cert-meta">Add exact paper title, conference name, year, and DOI/link here.</p>
       </div>
     </section>
 
-    <section id="projects">
+    <section class="card" id="projects">
       <h2>Projects &amp; Datasets</h2>
       <div class="filters">
         <button class="btn filter-btn active" data-filter="all" type="button">All</button>
         <button class="btn filter-btn" data-filter="project" type="button">Projects</button>
         <button class="btn filter-btn" data-filter="dataset" type="button">Datasets</button>
       </div>
-
-      <div class="grid">
-        <div class="card item" data-type="project">
-          <strong>Tarass – Absher Tuwaiq Hackathon (2025)</strong>
-          <p class="meta">Data-driven smart scheduling system analyzing crowding patterns, forecasting busy periods, and recommending lower-traffic appointment times. Reached the final on-site sprint in Riyadh with a 5-member team.</p>
-          <p style="margin-top:8px;">
-            <a href="https://github.com/samahcs/Tarass--Absher-Hakathon" target="_blank" rel="noopener">GitHub: Tarass--Absher-Hakathon</a>
-          </p>
+      <div class="grid-2">
+        <div class="subcard item" data-type="project">
+          <h3>Tarass — Absher Tuwaiq Hackathon (2025)</h3>
+          <p>Data-driven smart scheduling system analyzing crowding patterns, forecasting busy periods, and recommending lower-traffic appointment times. Reached the final 3-day Riyadh sprint with a 5-member team.</p>
+          <a href="https://github.com/samahcs/Tarass--Absher-Hakathon" target="_blank" rel="noopener">Repository: Tarass--Absher-Hakathon</a>
         </div>
-
-        <div class="card item" data-type="project">
-          <strong>Human Protein Subcellular Localization</strong>
-          <p class="meta">Deep convolutional neural network evaluation (Inception-ResNet-V2, ResNet-50, Xception) using Keras on the Human Protein Atlas dataset.</p>
+        <div class="subcard item" data-type="project">
+          <h3>Human Protein Subcellular Localization</h3>
+          <p>Comparative deep CNN study (Inception-ResNet-V2, ResNet-50, Xception) using Keras &amp; TensorFlow on the Human Protein Atlas dataset.</p>
+          <a href="https://github.com/samahcs" target="_blank" rel="noopener">GitHub Projects</a>
         </div>
-
-        <div class="card item" data-type="dataset">
-          <strong>Curated ML &amp; Analytics Datasets</strong>
-          <p class="meta">Preprocessed datasets used for classification, predictive modeling, and academic training workshops.</p>
+        <div class="subcard item" data-type="project">
+          <h3>AI Agents Workflow Project</h3>
+          <p>Automated workflow implementation using n8n and Google Sheets for structured AI agent task orchestration.</p>
+          <a href="https://github.com/samahcs" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="subcard item" data-type="dataset">
+          <h3>ML &amp; Analytics Datasets</h3>
+          <p>Curated datasets and preprocessing notebooks supporting classification experiments and technical workshops.</p>
+          <a href="https://github.com/samahcs" target="_blank" rel="noopener">Explore Repositories</a>
         </div>
       </div>
     </section>
 
-    <section id="certifications">
-      <h2>Verified Certifications</h2>
-      <div class="grid">
-        <div class="card cert-item">
-          <div><strong>Training of Trainers (TOT)</strong><div class="meta">Verified in CV</div></div>
+    <section class="card" id="certifications">
+      <h2>Certifications &amp; Accreditations</h2>
+      <div class="grid-2">
+        <div class="cert-row">
+          <div><strong>Training of Trainers (TOT)</strong><div class="cert-meta">Verified in CV</div></div>
         </div>
-        <div class="card cert-item">
-          <div><strong>Python For Data Science &amp; AI Development</strong><div class="meta">Coursera</div></div>
+        <div class="cert-row">
+          <div><strong>Python For Data Science &amp; AI Development</strong><div class="cert-meta">Coursera</div></div>
           <a href="https://www.coursera.org/account/accomplishments/certificate/R4V96ANVFCHB" target="_blank" rel="noopener">Verify</a>
         </div>
-        <div class="card cert-item">
-          <div><strong>Data Science</strong><div class="meta">FutureX / NELC</div></div>
+        <div class="cert-row">
+          <div><strong>Data Science</strong><div class="cert-meta">FutureX / NELC</div></div>
           <a href="https://futurex.nelc.gov.sa/sites/default/files/certificates/2023/11/FX232MQ3NPGEQY-ar-1699919043.pdf" target="_blank" rel="noopener">Verify</a>
         </div>
-        <div class="card cert-item">
-          <div><strong>Deep Learning</strong><div class="meta">FutureX / NELC</div></div>
+        <div class="cert-row">
+          <div><strong>Deep Learning</strong><div class="cert-meta">FutureX / NELC</div></div>
           <a href="https://futurex.nelc.gov.sa/sites/default/files/certificates/2023/12/FX23JEQM440NX3-ar-1701759631.pdf" target="_blank" rel="noopener">Verify</a>
+        </div>
+        <div class="cert-row">
+          <div><strong>AI Agents Course</strong><div class="cert-meta">TVTC / Bayan Academy / Manar</div></div>
+        </div>
+        <div class="cert-row">
+          <div><strong>Qiyas &amp; Institutional Accreditations</strong><div class="cert-meta">Add certificate links / credentials</div></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    Samah Abuayied &bull; samahcs.github.io
-  </footer>
+  <footer>Samah Abuayied &bull; samahcs.github.io</footer>
 
   <script>
-    const toggle = document.getElementById('themeToggle');
-    toggle.addEventListener('click', () => document.body.classList.toggle('dark'));
-
-    const buttons = document.querySelectorAll('.filter-btn');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+    const filterBtns = document.querySelectorAll('.filter-btn');
     const items = document.querySelectorAll('.item');
-    buttons.forEach(btn => {
+    filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        items.forEach(item => {
-          item.style.display = (filter === 'all' || item.dataset.type === filter) ? '' : 'none';
+        const f = btn.dataset.filter;
+        items.forEach(el => {
+          el.style.display = (f === 'all' || el.dataset.type === f) ? '' : 'none';
         });
       });
     });
