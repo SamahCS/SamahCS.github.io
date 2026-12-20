@@ -151,4 +151,113 @@
       <div class="card">
         <div class="card-head">
           <strong>Teaching Assistant and Student Advisor – Taibah University</strong>
-          <span class="
+          <span class="meta">Saudi Arabia &bull; 2012 – 2016</span>
+        </div>
+        <ul>
+          <li>Taught undergraduate Computer Science courses, delivering lectures and practical lab sessions.</li>
+          <li>Prepared course materials, assignments, and exams aligned with course learning outcomes.</li>
+          <li>Supported students academically and guided them through coursework and practical exercises.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Master of Science in Computer Science</strong>
+          <span class="meta">Umm Al-Qura University, Saudi Arabia &bull; 2019 – 2021</span>
+        </div>
+        <p class="meta">Thesis Focus: Data Science and Machine Learning</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Diploma in Software Quality Assurance</strong>
+          <span class="meta">Effat University, Saudi Arabia &bull; 2011 – 2012</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Bachelor of Science in Computer Science</strong>
+          <span class="meta">King Abdulaziz University, Saudi Arabia &bull; 2005 – 2010</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects &amp; Datasets</h2>
+      <div class="filters">
+        <button class="btn filter-btn active" data-filter="all" type="button">All</button>
+        <button class="btn filter-btn" data-filter="project" type="button">Projects</button>
+        <button class="btn filter-btn" data-filter="dataset" type="button">Datasets</button>
+      </div>
+
+      <div class="grid">
+        <div class="card item" data-type="project">
+          <strong>Tarass – Absher Tuwaiq Hackathon (2025)</strong>
+          <p class="meta">Data-driven smart scheduling system analyzing crowding patterns, forecasting busy periods, and recommending lower-traffic appointment times. Reached the final on-site sprint in Riyadh with a 5-member team.</p>
+          <p style="margin-top:8px;">
+            <a href="https://github.com/samahcs/Tarass--Absher-Hakathon" target="_blank" rel="noopener">GitHub: Tarass--Absher-Hakathon</a>
+          </p>
+        </div>
+
+        <div class="card item" data-type="project">
+          <strong>Human Protein Subcellular Localization</strong>
+          <p class="meta">Deep convolutional neural network evaluation (Inception-ResNet-V2, ResNet-50, Xception) using Keras on the Human Protein Atlas dataset.</p>
+        </div>
+
+        <div class="card item" data-type="dataset">
+          <strong>Curated ML &amp; Analytics Datasets</strong>
+          <p class="meta">Preprocessed datasets used for classification, predictive modeling, and academic training workshops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Verified Certifications</h2>
+      <div class="grid">
+        <div class="card cert-item">
+          <div><strong>Training of Trainers (TOT)</strong><div class="meta">Verified in CV</div></div>
+        </div>
+        <div class="card cert-item">
+          <div><strong>Python For Data Science &amp; AI Development</strong><div class="meta">Coursera</div></div>
+          <a href="https://www.coursera.org/account/accomplishments/certificate/R4V96ANVFCHB" target="_blank" rel="noopener">Verify</a>
+        </div>
+        <div class="card cert-item">
+          <div><strong>Data Science</strong><div class="meta">FutureX / NELC</div></div>
+          <a href="https://futurex.nelc.gov.sa/sites/default/files/certificates/2023/11/FX232MQ3NPGEQY-ar-1699919043.pdf" target="_blank" rel="noopener">Verify</a>
+        </div>
+        <div class="card cert-item">
+          <div><strong>Deep Learning</strong><div class="meta">FutureX / NELC</div></div>
+          <a href="https://futurex.nelc.gov.sa/sites/default/files/certificates/2023/12/FX23JEQM440NX3-ar-1701759631.pdf" target="_blank" rel="noopener">Verify</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Samah Abuayied &bull; samahcs.github.io
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => document.body.classList.toggle('dark'));
+
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.item');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.type === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
