@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samah Abuayied | Computer Science & AI</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2b6cb0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .item {
+      margin-bottom: 1.1rem;
+    }
+    .item:last-child {
+      margin-bottom: 0;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+    .item-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .item-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .item-sub {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+      margin-top: 0.35rem;
+    }
+    li {
+      margin-bottom: 0.3rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+    @media (max-width: 600px) {
+      header, section { padding: 1.4rem 1.2rem; }
+      header h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Introduction -->
+    <header>
+      <h1>Samah Abuayied</h1>
+      <p class="subtitle">Computer Science Researcher & Educator | Deep Learning & AI</p>
+      <p>
+        Computer Science researcher and Master's graduate focusing on deep learning techniques and deep convolutional neural networks. Passionate about academic teaching, applied AI research, and contributing to the scientific community through peer review and open research.
+      </p>
+      <div class="links-bar">
+        <a class="btn" href="https://github.com/SamahCS" target="_blank">GitHub</a>
+        <a class="btn" href="https://scholar.google.com" target="_blank">Google Scholar</a>
+        <a class="btn" href="https://orcid.org" target="_blank">ORCID</a>
+        <a class="btn" href="https://www.kaggle.com" target="_blank">Kaggle</a>
+        <a class="btn" href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+        <a class="btn" href="mailto:your.email@example.com">Email</a>
+      </div>
+    </header>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Master of Science in Computer Science</span>
+          <span class="item-date">2021</span>
+        </div>
+        <div class="item-sub">Umm Al-Qura University (UQU), Saudi Arabia</div>
+        <p>
+          <strong>Thesis:</strong> "Employing deep convolutional Neural network in human protein subcellular localization" — evaluated Inception-ResNet-V2, ResNet-50, and Xception using Keras on the Human Protein Atlas dataset, achieving 78% accuracy with Inception-ResNet-V2.
+        </p>
+      </div>
+    </section>
+
+    <!-- Academic & Professional Experience -->
+    <section id="experience">
+      <h2>Academic & Peer Review Experience</h2>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Peer Reviewer</span>
+          <span class="item-date">Oct 2026 – Present</span>
+        </div>
+        <div class="item-sub">SN Computer Science (Springer Nature)</div>
+        <p>Reviewing submitted manuscripts in artificial intelligence, computer vision, and deep learning, providing structured, constructive evaluations.</p>
+      </div>
+    </section>
+
+    <!-- Publications & Research -->
+    <section id="publications">
+      <h2>Publications & Research</h2>
+      <div class="item">
+        <div class="item-title">Conference Paper (Published in Springer)</div>
+        <p>Add your paper title, conference name, year, and DOI/link here.</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <ul>
+        <li>
+          <strong>Human Protein Subcellular Localization (Deep Learning):</strong> Comparative study of CNN architectures using Keras & TensorFlow on the Human Protein Atlas dataset.
+        </li>
+        <li>
+          <strong>AI Agents Workflow Project:</strong> Automated workflow implementation using n8n and Google Sheets.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Certifications & Accreditations -->
+    <section id="certifications">
+      <h2>Certifications & Accreditations</h2>
+      <ul>
+        <li>Add your TVTC / Manar / Qiyas licenses and academic certifications here.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 Samah Abuayied. Hosted on GitHub Pages.
+    </footer>
+  </div>
+</body>
+</html>
